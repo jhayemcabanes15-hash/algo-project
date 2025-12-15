@@ -1,0 +1,1546 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Learning Platform - Group Project</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: #2d3748;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav button {
+            background: #4a5568;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        nav button:hover {
+            background: #667eea;
+            transform: translateY(-2px);
+        }
+
+        nav button.active {
+            background: #667eea;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .algorithm-item {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .algorithm-item h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        pre {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        .code-header {
+            background: #1a202c;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px 8px 0 0;
+            font-weight: bold;
+            margin-bottom: -15px;
+            margin-top: 15px;
+        }
+
+        .interactive-demo {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+            margin: 20px 0;
+        }
+
+        .demo-controls {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .demo-controls input {
+            padding: 10px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 1em;
+        }
+
+        .demo-controls button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .demo-controls button:hover {
+            background: #764ba2;
+        }
+
+        .output {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            min-height: 50px;
+            font-family: monospace;
+        }
+
+        .visualization {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+            padding: 15px;
+            background: #f7fafc;
+            border-radius: 8px;
+        }
+
+        .node {
+            background: #667eea;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .tree-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .tree-level {
+            display: flex;
+            gap: 20px;
+            margin: 10px 0;
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .complexity {
+            background: #fef5e7;
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .group-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .member-card {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const navButtons = document.querySelectorAll('.nav-btn');
+            const sections = document.querySelectorAll('.section');
+            
+            navButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetSection = this.getAttribute('data-section');
+                    
+                    // Remove active class from all buttons and sections
+                    navButtons.forEach(btn => btn.classList.remove('active'));
+                    sections.forEach(section => section.classList.remove('active'));
+                    
+                    // Add active class to clicked button and target section
+                    this.classList.add('active');
+                    document.getElementById(targetSection).classList.add('active');
+                });
+            });
+        });
+
+        // Array operations
+        let arrayData = [];
+        
+        function arrayInsert() {
+            const value = document.getElementById('arrayValue').value;
+            if (value === '') {
+                document.getElementById('arrayOutput').textContent = 'Please enter a value!';
+                return;
+            }
+            arrayData.push(parseInt(value));
+            updateArrayViz();
+            document.getElementById('arrayOutput').textContent = `Inserted: ${value}`;
+            document.getElementById('arrayValue').value = '';
+        }
+        
+        function arrayDelete() {
+            if (arrayData.length === 0) {
+                document.getElementById('arrayOutput').textContent = 'Array is empty!';
+                return;
+            }
+            const deleted = arrayData.pop();
+            updateArrayViz();
+            document.getElementById('arrayOutput').textContent = `Deleted: ${deleted}`;
+        }
+        
+        function arraySearch() {
+            const value = document.getElementById('arrayValue').value;
+            if (value === '') {
+                document.getElementById('arrayOutput').textContent = 'Please enter a value to search!';
+                return;
+            }
+            const index = arrayData.indexOf(parseInt(value));
+            if (index !== -1) {
+                document.getElementById('arrayOutput').textContent = `Found ${value} at index ${index}`;
+            } else {
+                document.getElementById('arrayOutput').textContent = `${value} not found in array`;
+            }
+        }
+        
+        function arrayClear() {
+            arrayData = [];
+            updateArrayViz();
+            document.getElementById('arrayOutput').textContent = 'Array cleared';
+        }
+        
+        function updateArrayViz() {
+            const viz = document.getElementById('arrayViz');
+            if (arrayData.length === 0) {
+                viz.innerHTML = '<div style="padding: 20px; color: #999;">Array is empty</div>';
+                return;
+            }
+            viz.innerHTML = arrayData.map(val => `<div class="node">${val}</div>`).join('');
+        }
+
+        // Stack operations
+        let stackData = [];
+        
+        function stackPush() {
+            const value = document.getElementById('stackValue').value;
+            if (value === '') {
+                document.getElementById('stackOutput').textContent = 'Please enter a value!';
+                return;
+            }
+            stackData.push(parseInt(value));
+            updateStackViz();
+            document.getElementById('stackOutput').textContent = `Pushed: ${value}`;
+            document.getElementById('stackValue').value = '';
+        }
+        
+        function stackPop() {
+            if (stackData.length === 0) {
+                document.getElementById('stackOutput').textContent = 'Stack is empty!';
+                return;
+            }
+            const popped = stackData.pop();
+            updateStackViz();
+            document.getElementById('stackOutput').textContent = `Popped: ${popped}`;
+        }
+        
+        function stackPeek() {
+            if (stackData.length === 0) {
+                document.getElementById('stackOutput').textContent = 'Stack is empty!';
+                return;
+            }
+            document.getElementById('stackOutput').textContent = `Top element: ${stackData[stackData.length - 1]}`;
+        }
+        
+        function stackClear() {
+            stackData = [];
+            updateStackViz();
+            document.getElementById('stackOutput').textContent = 'Stack cleared';
+        }
+        
+        function updateStackViz() {
+            const viz = document.getElementById('stackViz');
+            if (stackData.length === 0) {
+                viz.innerHTML = '<div style="padding: 20px; color: #999;">Stack is empty</div>';
+                return;
+            }
+            viz.innerHTML = stackData.slice().reverse().map(val => `<div class="node">${val}</div>`).join('');
+        }
+
+        function convertInfix() {
+            const infix = document.getElementById('infixInput').value;
+            if (infix === '') {
+                document.getElementById('conversionOutput').textContent = 'Please enter an infix expression!';
+                return;
+            }
+            const postfix = infixToPostfix(infix);
+            document.getElementById('conversionOutput').innerHTML = `
+                <strong>Infix:</strong> ${infix}<br>
+                <strong>Postfix:</strong> ${postfix}
+            `;
+        }
+
+        function infixToPostfix(infix) {
+            const precedence = {'+': 1, '-': 1, '*': 2, '/': 2, '^': 3};
+            const stack = [];
+            let postfix = '';
+            
+            for (let char of infix) {
+                if (/[a-zA-Z0-9]/.test(char)) {
+                    postfix += char;
+                } else if (char === '(') {
+                    stack.push(char);
+                } else if (char === ')') {
+                    while (stack.length && stack[stack.length - 1] !== '(') {
+                        postfix += stack.pop();
+                    }
+                    stack.pop();
+                } else if (precedence[char]) {
+                    while (stack.length && precedence[stack[stack.length - 1]] >= precedence[char]) {
+                        postfix += stack.pop();
+                    }
+                    stack.push(char);
+                }
+            }
+            
+            while (stack.length) {
+                postfix += stack.pop();
+            }
+            
+            return postfix;
+        }
+
+        // Queue operations
+        let queueData = [];
+        
+        function queueEnqueue() {
+            const value = document.getElementById('queueValue').value;
+            if (value === '') {
+                document.getElementById('queueOutput').textContent = 'Please enter a value!';
+                return;
+            }
+            queueData.push(parseInt(value));
+            updateQueueViz();
+            document.getElementById('queueOutput').textContent = `Enqueued: ${value}`;
+            document.getElementById('queueValue').value = '';
+        }
+        
+        function queueDequeue() {
+            if (queueData.length === 0) {
+                document.getElementById('queueOutput').textContent = 'Queue is empty!';
+                return;
+            }
+            const dequeued = queueData.shift();
+            updateQueueViz();
+            document.getElementById('queueOutput').textContent = `Dequeued: ${dequeued}`;
+        }
+        
+        function queueFront() {
+            if (queueData.length === 0) {
+                document.getElementById('queueOutput').textContent = 'Queue is empty!';
+                return;
+            }
+            document.getElementById('queueOutput').textContent = `Front element: ${queueData[0]}`;
+        }
+        
+        function queueClear() {
+            queueData = [];
+            updateQueueViz();
+            document.getElementById('queueOutput').textContent = 'Queue cleared';
+        }
+        
+        function updateQueueViz() {
+            const viz = document.getElementById('queueViz');
+            if (queueData.length === 0) {
+                viz.innerHTML = '<div style="padding: 20px; color: #999;">Queue is empty</div>';
+                return;
+            }
+            viz.innerHTML = '<div style="font-weight: bold; margin-right: 10px;">Front →</div>' + 
+                           queueData.map(val => `<div class="node">${val}</div>`).join('') +
+                           '<div style="font-weight: bold; margin-left: 10px;">← Rear</div>';
+        }
+
+        // Tree operations
+        function traverseTree(order) {
+            const tree = {
+                value: 1,
+                left: {
+                    value: 2,
+                    left: { value: 4, left: null, right: null },
+                    right: { value: 5, left: null, right: null }
+                },
+                right: {
+                    value: 3,
+                    left: { value: 6, left: null, right: null },
+                    right: { value: 7, left: null, right: null }
+                }
+            };
+
+            let result = [];
+            
+            function inorder(node) {
+                if (node === null) return;
+                inorder(node.left);
+                result.push(node.value);
+                inorder(node.right);
+            }
+            
+            function preorder(node) {
+                if (node === null) return;
+                result.push(node.value);
+                preorder(node.left);
+                preorder(node.right);
+            }
+            
+            function postorder(node) {
+                if (node === null) return;
+                postorder(node.left);
+                postorder(node.right);
+                result.push(node.value);
+            }
+
+            if (order === 'inorder') inorder(tree);
+            else if (order === 'preorder') preorder(tree);
+            else if (order === 'postorder') postorder(tree);
+
+            document.getElementById('treeOutput').innerHTML = `
+                <strong>${order.charAt(0).toUpperCase() + order.slice(1)} Traversal:</strong> ${result.join(' → ')}
+            `;
+        }
+    </script>
+
+    <div class="container">
+        <header>
+            <h1>📚 Data Structures & Algorithms</h1>
+            <p>Project Web</p>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" data-section="home">Home</button>
+            <button class="nav-btn" data-section="algorithms">10 Algorithms</button>
+            <button class="nav-btn" data-section="pseudocode">Pseudocode</button>
+            <button class="nav-btn" data-section="array">Array</button>
+            <button class="nav-btn" data-section="stack">Stack</button>
+            <button class="nav-btn" data-section="queue">Queue</button>
+            <button class="nav-btn" data-section="tree">Tree</button>
+        </nav>
+
+        <div class="content">
+            <!-- HOME SECTION -->
+            <div class="section active" id="home">
+                <div class="group-info">
+                    <h2>👥 Group Members</h2>
+                    <div class="member-grid">
+                        <div class="member-card">Cabanes Jhay-em C.</div>
+                        <div class="member-card">Delina Fritz Lanz V.</div>
+                        <div class="member-card">Simon Hans Erwin P.</div>
+                        <div class="member-card">Laureta Angelu M.</div>
+                        <div class="member-card">Mejia Prince</div>
+                        <div class="member-card">Melchor Xyrus Jaspher</div>
+                        <div class="member-card">Gutierrez Angel</div>
+                        <div class="member-card">Carbonel Ryza</div>
+                        <div class="member-card">Guleng Jan Ronald</div>
+                        <div class="member-card">Carbonel Renz</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📋 Project Overview</h3>
+                    <p>This educational platform demonstrates comprehensive knowledge of Data Structures and Algorithms with:</p>
+                    <ul style="margin-left: 20px; margin-top: 15px; line-height: 2;">
+                        <li>✅ 10 Different Algorithms with explanations</li>
+                        <li>✅ 10 Pseudocode implementations</li>
+                        <li>✅ C++ and Python code for Array operations</li>
+                        <li>✅ Stack implementations (Infix, Prefix, Postfix)</li>
+                        <li>✅ Queue operations and implementations</li>
+                        <li>✅ Tree traversals (Inorder, Preorder, Postorder)</li>
+                        <li>✅ Interactive demonstrations</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>🎯 Learning Objectives</h3>
+                    <p>Master fundamental data structures and algorithms essential for computer science and software development. Each section includes theory, pseudocode, and working implementations.</p>
+                </div>
+            </div>
+
+            <!-- ALGORITHMS SECTION -->
+            <div class="section" id="algorithms">
+                <h2 style="margin-bottom: 20px;">10 Core Algorithms</h2>
+                
+                <div class="algorithm-item">
+                    <h4>1. Linear Search</h4>
+                    <p><strong>Description:</strong> Sequentially checks each element until the target is found or the list ends.</p>
+                    <div class="complexity">
+                        <strong>Time Complexity:</strong> O(n) | <strong>Space Complexity:</strong> O(1)
+                    </div>
+                </div>
+
+                <div class="algorithm-item">
+                    <h4>2. Binary Search</h4>
+                    <p><strong>Description:</strong> Efficiently searches a sorted array by repeatedly dividing the search interval in half.</p>
+                    <div class="complexity">
+                        <strong>Time Complexity:</strong> O(log n) | <strong>Space Complexity:</strong> O(1)
+                    </div>
+                </div>
+
+                <div class="algorithm-item">
+                    <h4>3. Bubble Sort</h4>
+                    <p><strong>Description:</strong> Repeatedly steps through the list, compares adjacent elements and swaps them if they're in wrong order.</p>
+                    <div class="complexity">
+                        <strong>Time Complexity:</strong> O(n²) | <strong>Space Complexity:</strong> O(1)
+                    </div>
+                </div>
+
+                <div class="algorithm-item">
+                    <h4>4. Selection Sort</h4>
+                    <p><strong>Description:</strong> Divides the array into sorted and unsorted parts, repeatedly selects minimum element from unsorted part.</p>
+                    <div class="complexity">
+                        <strong>Time Complexity:</strong> O(n²) | <strong>Space Complexity:</strong> O(1)
+                    </div>
+                </div>
+
+                <div class="algorithm-item">
+                    <h4>5. Insertion Sort</h4>
+                    <p><strong>Description:</strong> Builds final sorted array one item at a time by inserting elements into their correct position.</p>
+                    <div class="complexity">
+                        <strong>Time Complexity:</strong> O(n²) | <strong>Space Complexity:</strong> O(1)
+                    </div>
+                </div>
+
+                <div class="algorithm-item">
+                    <h4>6. Merge Sort</h4>
+                    <p><strong>Description:</strong> Divide-and-conquer algorithm that divides array into halves, sorts them and merges back.</p>
+                    <div class="complexity">
+                        <strong>Time Complexity:</strong> O(n log n) | <strong>Space Complexity:</strong> O(n)
+                    </div>
+                </div>
+
+                <div class="algorithm-item">
+                    <h4>7. Quick Sort</h4>
+                    <p><strong>Description:</strong> Picks a pivot element and partitions array around it, recursively sorting subarrays.</p>
+                    <div class="complexity">
+                        <strong>Time Complexity:</strong> O(n log n) average | <strong>Space Complexity:</strong> O(log n)
+                    </div>
+                </div>
+
+                <div class="algorithm-item">
+                    <h4>8. Breadth-First Search (BFS)</h4>
+                    <p><strong>Description:</strong> Graph traversal algorithm that explores all neighbors at present depth before moving to next level.</p>
+                    <div class="complexity">
+                        <strong>Time Complexity:</strong> O(V + E) | <strong>Space Complexity:</strong> O(V)
+                    </div>
+                </div>
+
+                <div class="algorithm-item">
+                    <h4>9. Depth-First Search (DFS)</h4>
+                    <p><strong>Description:</strong> Graph traversal algorithm that explores as far as possible along each branch before backtracking.</p>
+                    <div class="complexity">
+                        <strong>Time Complexity:</strong> O(V + E) | <strong>Space Complexity:</strong> O(V)
+                    </div>
+                </div>
+
+                <div class="algorithm-item">
+                    <h4>10. Dijkstra's Algorithm</h4>
+                    <p><strong>Description:</strong> Finds shortest path between nodes in a graph with non-negative edge weights.</p>
+                    <div class="complexity">
+                        <strong>Time Complexity:</strong> O((V + E) log V) | <strong>Space Complexity:</strong> O(V)
+                    </div>
+                </div>
+            </div>
+
+            <!-- PSEUDOCODE SECTION -->
+            <div class="section" id="pseudocode">
+                <h2 style="margin-bottom: 20px;">10 Pseudocode Implementations</h2>
+
+                <div class="card">
+                    <h3>1. Linear Search Pseudocode</h3>
+                    <pre>FUNCTION linearSearch(array, target)
+    FOR i = 0 TO length(array) - 1
+        IF array[i] == target THEN
+            RETURN i
+        END IF
+    END FOR
+    RETURN -1  // Not found
+END FUNCTION</pre>
+                </div>
+
+                <div class="card">
+                    <h3>2. Binary Search Pseudocode</h3>
+                    <pre>FUNCTION binarySearch(array, target)
+    left = 0
+    right = length(array) - 1
+    
+    WHILE left <= right DO
+        mid = (left + right) / 2
+        
+        IF array[mid] == target THEN
+            RETURN mid
+        ELSE IF array[mid] < target THEN
+            left = mid + 1
+        ELSE
+            right = mid - 1
+        END IF
+    END WHILE
+    
+    RETURN -1  // Not found
+END FUNCTION</pre>
+                </div>
+
+                <div class="card">
+                    <h3>3. Bubble Sort Pseudocode</h3>
+                    <pre>FUNCTION bubbleSort(array)
+    n = length(array)
+    
+    FOR i = 0 TO n - 1
+        FOR j = 0 TO n - i - 2
+            IF array[j] > array[j + 1] THEN
+                SWAP array[j] AND array[j + 1]
+            END IF
+        END FOR
+    END FOR
+END FUNCTION</pre>
+                </div>
+
+                <div class="card">
+                    <h3>4. Selection Sort Pseudocode</h3>
+                    <pre>FUNCTION selectionSort(array)
+    n = length(array)
+    
+    FOR i = 0 TO n - 1
+        minIndex = i
+        FOR j = i + 1 TO n - 1
+            IF array[j] < array[minIndex] THEN
+                minIndex = j
+            END IF
+        END FOR
+        SWAP array[i] AND array[minIndex]
+    END FOR
+END FUNCTION</pre>
+                </div>
+
+                <div class="card">
+                    <h3>5. Insertion Sort Pseudocode</h3>
+                    <pre>FUNCTION insertionSort(array)
+    FOR i = 1 TO length(array) - 1
+        key = array[i]
+        j = i - 1
+        
+        WHILE j >= 0 AND array[j] > key DO
+            array[j + 1] = array[j]
+            j = j - 1
+        END WHILE
+        
+        array[j + 1] = key
+    END FOR
+END FUNCTION</pre>
+                </div>
+
+                <div class="card">
+                    <h3>6. Stack Push/Pop Pseudocode</h3>
+                    <pre>FUNCTION push(stack, item)
+    IF isFull(stack) THEN
+        PRINT "Stack Overflow"
+        RETURN
+    END IF
+    stack.top = stack.top + 1
+    stack.items[stack.top] = item
+END FUNCTION
+
+FUNCTION pop(stack)
+    IF isEmpty(stack) THEN
+        PRINT "Stack Underflow"
+        RETURN NULL
+    END IF
+    item = stack.items[stack.top]
+    stack.top = stack.top - 1
+    RETURN item
+END FUNCTION</pre>
+                </div>
+
+                <div class="card">
+                    <h3>7. Queue Enqueue/Dequeue Pseudocode</h3>
+                    <pre>FUNCTION enqueue(queue, item)
+    IF isFull(queue) THEN
+        PRINT "Queue Overflow"
+        RETURN
+    END IF
+    queue.rear = (queue.rear + 1) % queue.size
+    queue.items[queue.rear] = item
+    queue.count = queue.count + 1
+END FUNCTION
+
+FUNCTION dequeue(queue)
+    IF isEmpty(queue) THEN
+        PRINT "Queue Underflow"
+        RETURN NULL
+    END IF
+    item = queue.items[queue.front]
+    queue.front = (queue.front + 1) % queue.size
+    queue.count = queue.count - 1
+    RETURN item
+END FUNCTION</pre>
+                </div>
+
+                <div class="card">
+                    <h3>8. Tree Inorder Traversal Pseudocode</h3>
+                    <pre>FUNCTION inorderTraversal(node)
+    IF node IS NULL THEN
+        RETURN
+    END IF
+    
+    inorderTraversal(node.left)
+    PRINT node.data
+    inorderTraversal(node.right)
+END FUNCTION</pre>
+                </div>
+
+                <div class="card">
+                    <h3>9. Tree Preorder Traversal Pseudocode</h3>
+                    <pre>FUNCTION preorderTraversal(node)
+    IF node IS NULL THEN
+        RETURN
+    END IF
+    
+    PRINT node.data
+    preorderTraversal(node.left)
+    preorderTraversal(node.right)
+END FUNCTION</pre>
+                </div>
+
+                <div class="card">
+                    <h3>10. Tree Postorder Traversal Pseudocode</h3>
+                    <pre>FUNCTION postorderTraversal(node)
+    IF node IS NULL THEN
+        RETURN
+    END IF
+    
+    postorderTraversal(node.left)
+    postorderTraversal(node.right)
+    PRINT node.data
+END FUNCTION</pre>
+                </div>
+            </div>
+
+            <!-- ARRAY SECTION -->
+            <div class="section" id="array">
+                <h2 style="margin-bottom: 20px;">Array Data Structure</h2>
+
+                <div class="card">
+                    <h3>📖 What is an Array?</h3>
+                    <p>An array is a collection of elements stored at contiguous memory locations. It's one of the most fundamental data structures.</p>
+                </div>
+
+                <div class="card">
+                    <h3>C++ Implementation</h3>
+                    <div class="code-header">array_operations.cpp</div>
+                    <pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Array {
+private:
+    int arr[100];
+    int size;
+    
+public:
+    Array() : size(0) {}
+    
+    // Insert element at end
+    void insert(int value) {
+        if (size < 100) {
+            arr[size++] = value;
+            cout << "Inserted: " << value << endl;
+        } else {
+            cout << "Array is full!" << endl;
+        }
+    }
+    
+    // Delete element at index
+    void deleteAt(int index) {
+        if (index < 0 || index >= size) {
+            cout << "Invalid index!" << endl;
+            return;
+        }
+        
+        for (int i = index; i < size - 1; i++) {
+            arr[i] = arr[i + 1];
+        }
+        size--;
+        cout << "Element deleted at index " << index << endl;
+    }
+    
+    // Search for element
+    int search(int value) {
+        for (int i = 0; i < size; i++) {
+            if (arr[i] == value) {
+                return i;
+            }
+        }
+        return -1;
+    }
+    
+    // Display array
+    void display() {
+        cout << "Array: ";
+        for (int i = 0; i < size; i++) {
+            cout << arr[i] << " ";
+        }
+        cout << endl;
+    }
+    
+    // Get element at index
+    int get(int index) {
+        if (index >= 0 && index < size) {
+            return arr[index];
+        }
+        return -1;
+    }
+};
+
+int main() {
+    Array arr;
+    
+    arr.insert(10);
+    arr.insert(20);
+    arr.insert(30);
+    arr.insert(40);
+    arr.display();
+    
+    int index = arr.search(30);
+    cout << "Element 30 found at index: " << index << endl;
+    
+    arr.deleteAt(1);
+    arr.display();
+    
+    return 0;
+}</pre>
+                </div>
+
+                <div class="card">
+                    <h3>Python Implementation</h3>
+                    <div class="code-header">array_operations.py</div>
+                    <pre>class Array:
+    def __init__(self):
+        self.arr = []
+    
+    def insert(self, value):
+        """Insert element at end"""
+        self.arr.append(value)
+        print(f"Inserted: {value}")
+    
+    def delete_at(self, index):
+        """Delete element at index"""
+        if 0 <= index < len(self.arr):
+            self.arr.pop(index)
+            print(f"Element deleted at index {index}")
+        else:
+            print("Invalid index!")
+    
+    def search(self, value):
+        """Search for element"""
+        try:
+            return self.arr.index(value)
+        except ValueError:
+            return -1
+    
+    def display(self):
+        """Display array"""
+        print(f"Array: {self.arr}")
+    
+    def get(self, index):
+        """Get element at index"""
+        if 0 <= index < len(self.arr):
+            return self.arr[index]
+        return None
+
+# Example usage
+if __name__ == "__main__":
+    arr = Array()
+    
+    arr.insert(10)
+    arr.insert(20)
+    arr.insert(30)
+    arr.insert(40)
+    arr.display()
+    
+    index = arr.search(30)
+    print(f"Element 30 found at index: {index}")
+    
+    arr.delete_at(1)
+    arr.display()</pre>
+                </div>
+
+                <div class="interactive-demo">
+                    <h3>🎮 Interactive Array Demo</h3>
+                    <div class="demo-controls">
+                        <input type="number" id="arrayValue" placeholder="Enter value">
+                        <button onclick="arrayInsert()">Insert</button>
+                        <button onclick="arrayDelete()">Delete Last</button>
+                        <button onclick="arraySearch()">Search</button>
+                        <button onclick="arrayClear()">Clear</button>
+                    </div>
+                    <div class="visualization" id="arrayViz"></div>
+                    <div class="output" id="arrayOutput">Array is empty</div>
+                </div>
+            </div>
+
+            <!-- QUEUE SECTION -->
+            <div class="section" id="queue">
+                <h2 style="margin-bottom: 20px;">Queue Data Structure</h2>
+
+                <div class="card">
+                    <h3>📖 What is a Queue?</h3>
+                    <p>A Queue is a linear data structure that follows FIFO (First In First Out) principle. Elements are added at the rear and removed from the front.</p>
+                </div>
+
+                <div class="card">
+                    <h3>C++ Implementation - Queue</h3>
+                    <div class="code-header">queue_operations.cpp</div>
+                    <pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Queue {
+private:
+    int arr[100];
+    int front, rear, size;
+    
+public:
+    Queue() : front(0), rear(-1), size(0) {}
+    
+    void enqueue(int value) {
+        if (size >= 100) {
+            cout << "Queue Overflow!" << endl;
+            return;
+        }
+        rear = (rear + 1) % 100;
+        arr[rear] = value;
+        size++;
+        cout << "Enqueued: " << value << endl;
+    }
+    
+    int dequeue() {
+        if (size == 0) {
+            cout << "Queue Underflow!" << endl;
+            return -1;
+        }
+        int value = arr[front];
+        front = (front + 1) % 100;
+        size--;
+        return value;
+    }
+    
+    int getFront() {
+        if (size == 0) {
+            return -1;
+        }
+        return arr[front];
+    }
+    
+    bool isEmpty() {
+        return size == 0;
+    }
+    
+    void display() {
+        cout << "Queue (front to rear): ";
+        for (int i = 0; i < size; i++) {
+            cout << arr[(front + i) % 100] << " ";
+        }
+        cout << endl;
+    }
+};
+
+int main() {
+    Queue q;
+    
+    q.enqueue(10);
+    q.enqueue(20);
+    q.enqueue(30);
+    q.display();
+    
+    cout << "Dequeued: " << q.dequeue() << endl;
+    q.display();
+    
+    cout << "Front element: " << q.getFront() << endl;
+    
+    return 0;
+}</pre>
+                </div>
+
+                <div class="card">
+                    <h3>Python Implementation - Queue</h3>
+                    <div class="code-header">queue_operations.py</div>
+                    <pre>from collections import deque
+
+class Queue:
+    def __init__(self):
+        self.items = deque()
+    
+    def enqueue(self, value):
+        """Add element to rear"""
+        self.items.append(value)
+        print(f"Enqueued: {value}")
+    
+    def dequeue(self):
+        """Remove and return front element"""
+        if self.is_empty():
+            print("Queue Underflow!")
+            return None
+        return self.items.popleft()
+    
+    def front(self):
+        """Return front element without removing"""
+        if self.is_empty():
+            return None
+        return self.items[0]
+    
+    def is_empty(self):
+        """Check if queue is empty"""
+        return len(self.items) == 0
+    
+    def display(self):
+        """Display queue"""
+        print(f"Queue (front to rear): {list(self.items)}")
+
+# Example usage
+if __name__ == "__main__":
+    q = Queue()
+    
+    q.enqueue(10)
+    q.enqueue(20)
+    q.enqueue(30)
+    q.display()
+    
+    print(f"Dequeued: {q.dequeue()}")
+    q.display()
+    
+    print(f"Front element: {q.front()}")</pre>
+                </div>
+
+                <div class="interactive-demo">
+                    <h3>🎮 Interactive Queue Demo</h3>
+                    <div class="demo-controls">
+                        <input type="number" id="queueValue" placeholder="Enter value">
+                        <button onclick="queueEnqueue()">Enqueue</button>
+                        <button onclick="queueDequeue()">Dequeue</button>
+                        <button onclick="queueFront()">Front</button>
+                        <button onclick="queueClear()">Clear</button>
+                    </div>
+                    <div class="visualization" id="queueViz">
+                        <div style="padding: 20px; color: #999;">Queue is empty</div>
+                    </div>
+                    <div class="output" id="queueOutput">Queue is empty</div>
+                </div>
+            </div>
+
+            <!-- TREE SECTION -->
+            <div class="section" id="tree">
+                <h2 style="margin-bottom: 20px;">Tree Data Structure</h2>
+
+                <div class="card">
+                    <h3>📖 What is a Tree?</h3>
+                    <p>A Tree is a hierarchical data structure with a root node and subtrees of children nodes. Each node contains a value and references to its children.</p>
+                </div>
+
+                <div class="card">
+                    <h3>C++ Implementation - Binary Tree with Traversals</h3>
+                    <div class="code-header">tree_operations.cpp</div>
+                    <pre>#include &lt;iostream&gt;
+using namespace std;
+
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+    
+    Node(int val) : data(val), left(NULL), right(NULL) {}
+};
+
+class BinaryTree {
+public:
+    Node* root;
+    
+    BinaryTree() : root(NULL) {}
+    
+    // Inorder Traversal: Left -> Root -> Right
+    void inorder(Node* node) {
+        if (node == NULL) return;
+        
+        inorder(node->left);
+        cout << node->data << " ";
+        inorder(node->right);
+    }
+    
+    // Preorder Traversal: Root -> Left -> Right
+    void preorder(Node* node) {
+        if (node == NULL) return;
+        
+        cout << node->data << " ";
+        preorder(node->left);
+        preorder(node->right);
+    }
+    
+    // Postorder Traversal: Left -> Right -> Root
+    void postorder(Node* node) {
+        if (node == NULL) return;
+        
+        postorder(node->left);
+        postorder(node->right);
+        cout << node->data << " ";
+    }
+    
+    void displayTraversals() {
+        cout << "Inorder: ";
+        inorder(root);
+        cout << endl;
+        
+        cout << "Preorder: ";
+        preorder(root);
+        cout << endl;
+        
+        cout << "Postorder: ";
+        postorder(root);
+        cout << endl;
+    }
+};
+
+int main() {
+    BinaryTree tree;
+    
+    // Creating tree:
+    //       1
+    //      / \
+    //     2   3
+    //    / \ / \
+    //   4  5 6  7
+    
+    tree.root = new Node(1);
+    tree.root->left = new Node(2);
+    tree.root->right = new Node(3);
+    tree.root->left->left = new Node(4);
+    tree.root->left->right = new Node(5);
+    tree.root->right->left = new Node(6);
+    tree.root->right->right = new Node(7);
+    
+    tree.displayTraversals();
+    
+    return 0;
+}</pre>
+                </div>
+
+                <div class="card">
+                    <h3>Python Implementation - Binary Tree with Traversals</h3>
+                    <div class="code-header">tree_operations.py</div>
+                    <pre>class Node:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+class BinaryTree:
+    def __init__(self):
+        self.root = None
+    
+    def inorder(self, node):
+        """Inorder: Left -> Root -> Right"""
+        if node is None:
+            return
+        
+        self.inorder(node.left)
+        print(node.data, end=" ")
+        self.inorder(node.right)
+    
+    def preorder(self, node):
+        """Preorder: Root -> Left -> Right"""
+        if node is None:
+            return
+        
+        print(node.data, end=" ")
+        self.preorder(node.left)
+        self.preorder(node.right)
+    
+    def postorder(self, node):
+        """Postorder: Left -> Right -> Root"""
+        if node is None:
+            return
+        
+        self.postorder(node.left)
+        self.postorder(node.right)
+        print(node.data, end=" ")
+    
+    def display_traversals(self):
+        print("Inorder: ", end="")
+        self.inorder(self.root)
+        print()
+        
+        print("Preorder: ", end="")
+        self.preorder(self.root)
+        print()
+        
+        print("Postorder: ", end="")
+        self.postorder(self.root)
+        print()
+
+# Example usage
+if __name__ == "__main__":
+    tree = BinaryTree()
+    
+    # Creating tree:
+    #       1
+    #      / \
+    #     2   3
+    #    / \ / \
+    #   4  5 6  7
+    
+    tree.root = Node(1)
+    tree.root.left = Node(2)
+    tree.root.right = Node(3)
+    tree.root.left.left = Node(4)
+    tree.root.left.right = Node(5)
+    tree.root.right.left = Node(6)
+    tree.root.right.right = Node(7)
+    
+    tree.display_traversals()</pre>
+                </div>
+
+                <div class="card">
+                    <h3>📊 Sample Binary Tree Structure</h3>
+                    <div class="tree-container">
+                        <div class="tree-level">
+                            <div class="node">1</div>
+                        </div>
+                        <div class="tree-level">
+                            <div class="node">2</div>
+                            <div class="node">3</div>
+                        </div>
+                        <div class="tree-level">
+                            <div class="node">4</div>
+                            <div class="node">5</div>
+                            <div class="node">6</div>
+                            <div class="node">7</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interactive-demo">
+                    <h3>🎮 Interactive Tree Traversal Demo</h3>
+                    <p>Click a traversal method to see the order of visiting nodes in the tree above:</p>
+                    <div class="demo-controls">
+                        <button onclick="traverseTree('inorder')">Inorder (L-Root-R)</button>
+                        <button onclick="traverseTree('preorder')">Preorder (Root-L-R)</button>
+                        <button onclick="traverseTree('postorder')">Postorder (L-R-Root)</button>
+                    </div>
+                    <div class="output" id="treeOutput">Click a traversal method above</div>
+                </div>
+            </div>
+
+            <!-- STACK SECTION -->
+            <div class="section" id="stack">
+                <h2 style="margin-bottom: 20px;">Stack Data Structure</h2>
+
+                <div class="card">
+                    <h3>📖 What is a Stack?</h3>
+                    <p>A Stack is a linear data structure that follows LIFO (Last In First Out) principle. Elements are added and removed from the same end called "top".</p>
+                </div>
+
+                <div class="card">
+                    <h3>📖 What is a Stack?</h3>
+                    <p>A Stack is a linear data structure that follows LIFO (Last In First Out) principle. Elements are added and removed from the same end called "top".</p>
+                </div>
+
+                <div class="card">
+                    <h3>C++ Implementation - Stack with Infix to Postfix Conversion</h3>
+                    <div class="code-header">stack_operations.cpp</div>
+                    <pre>#include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Stack {
+private:
+    int arr[100];
+    int top;
+    
+public:
+    Stack() : top(-1) {}
+    
+    void push(int value) {
+        if (top >= 99) {
+            cout << "Stack Overflow!" << endl;
+            return;
+        }
+        arr[++top] = value;
+        cout << "Pushed: " << value << endl;
+    }
+    
+    int pop() {
+        if (top < 0) {
+            cout << "Stack Underflow!" << endl;
+            return -1;
+        }
+        return arr[top--];
+    }
+    
+    int peek() {
+        if (top < 0) {
+            return -1;
+        }
+        return arr[top];
+    }
+    
+    bool isEmpty() {
+        return top < 0;
+    }
+    
+    void display() {
+        cout << "Stack (top to bottom): ";
+        for (int i = top; i >= 0; i--) {
+            cout << arr[i] << " ";
+        }
+        cout << endl;
+    }
+};
+
+// Infix to Postfix Converter
+int precedence(char op) {
+    if (op == '+' || op == '-') return 1;
+    if (op == '*' || op == '/') return 2;
+    if (op == '^') return 3;
+    return 0;
+}
+
+string infixToPostfix(string infix) {
+    stack&lt;char&gt; st;
+    string postfix = "";
+    
+    for (char c : infix) {
+        if (isalnum(c)) {
+            postfix += c;
+        } else if (c == '(') {
+            st.push(c);
+        } else if (c == ')') {
+            while (!st.empty() && st.top() != '(') {
+                postfix += st.top();
+                st.pop();
+            }
+            st.pop();
+        } else {
+            while (!st.empty() && precedence(st.top()) >= precedence(c)) {
+                postfix += st.top();
+                st.pop();
+            }
+            st.push(c);
+        }
+    }
+    
+    while (!st.empty()) {
+        postfix += st.top();
+        st.pop();
+    }
+    
+    return postfix;
+}
+
+int main() {
+    Stack s;
+    s.push(10);
+    s.push(20);
+    s.push(30);
+    s.display();
+    
+    cout << "Popped: " << s.pop() << endl;
+    s.display();
+    
+    // Infix to Postfix example
+    string infix = "A+B*C";
+    cout << "\nInfix: " << infix << endl;
+    cout << "Postfix: " << infixToPostfix(infix) << endl;
+    
+    return 0;
+}</pre>
+                </div>
+
+                <div class="card">
+                    <h3>Python Implementation - Stack with Conversions</h3>
+                    <div class="code-header">stack_operations.py</div>
+                    <pre>class Stack:
+    def __init__(self):
+        self.items = []
+    
+    def push(self, value):
+        """Add element to top"""
+        self.items.append(value)
+        print(f"Pushed: {value}")
+    
+    def pop(self):
+        """Remove and return top element"""
+        if self.is_empty():
+            print("Stack Underflow!")
+            return None
+        return self.items.pop()
+    
+    def peek(self):
+        """Return top element without removing"""
+        if self.is_empty():
+            return None
+        return self.items[-1]
+    
+    def is_empty(self):
+        """Check if stack is empty"""
+        return len(self.items) == 0
+    
+    def display(self):
+        """Display stack"""
+        print(f"Stack (top to bottom): {self.items[::-1]}")
+
+# Infix to Postfix Converter
+def precedence(op):
+    if op in ['+', '-']:
+        return 1
+    if op in ['*', '/']:
+        return 2
+    if op == '^':
+        return 3
+    return 0
+
+def infix_to_postfix(infix):
+    stack = []
+    postfix = ""
+    
+    for char in infix:
+        if char.isalnum():
+            postfix += char
+        elif char == '(':
+            stack.append(char)
+        elif char == ')':
+            while stack and stack[-1] != '(':
+                postfix += stack.pop()
+            stack.pop()
+        else:
+            while stack and precedence(stack[-1]) >= precedence(char):
+                postfix += stack.pop()
+            stack.append(char)
+    
+    while stack:
+        postfix += stack.pop()
+    
+    return postfix
+
+def infix_to_prefix(infix):
+    # Reverse the infix expression
+    infix = infix[::-1]
+    
+    # Swap ( and )
+    infix = infix.replace('(', 'temp
